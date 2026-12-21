@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" /><img src="profile/cards/stats-light.svg" alt="Atharva Sakure&#39;s GitHub stats (currently showing sample data)" width="49%" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" /><img src="profile/cards/languages-light.svg" alt="Atharva Sakure&#39;s top languages (currently showing sample data)" width="49%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" /><img src="profile/cards/stats-light.svg" alt="Atharva Sakure&#39;s GitHub stats" width="49%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" /><img src="profile/cards/languages-light.svg" alt="Atharva Sakure&#39;s top languages" width="49%" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" /><img src="profile/cards/streak-light.svg" alt="Atharva Sakure&#39;s yearly contribution graph and streak (currently showing sample data)" width="100%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" /><img src="profile/cards/streak-light.svg" alt="Atharva Sakure&#39;s yearly contribution graph and streak" width="100%" /></picture>
 </p>
 
 <p align="center">
