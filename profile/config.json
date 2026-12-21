@@ -29,22 +29,36 @@
     }
   ],
   "stack": [
-    { "name": "MongoDB", "icon": "mongodb", "category": "Database" },
-    { "name": "Express.js", "icon": "express", "category": "Backend" },
-    { "name": "React", "icon": "react", "category": "Frontend" },
-    { "name": "Node.js", "icon": "nodedotjs", "category": "Backend" },
-    { "name": "HTML", "icon": "html5", "category": "Frontend" },
-    { "name": "CSS", "icon": "css", "category": "Frontend" },
-    { "name": "JavaScript", "icon": "javascript", "category": "Frontend" },
-    { "name": "Tailwind CSS", "icon": "tailwindcss", "category": "Frontend" },
-    { "name": "Mongoose", "icon": "mongoose", "category": "Database" },
-    { "name": "Gemini API", "icon": "googlegemini", "category": "AI" },
-    { "name": "REST APIs", "icon": "custom:restapi", "category": "Backend" },
-    { "name": "JWT Auth", "icon": "custom:jwt", "category": "Backend" },
-    { "name": "C", "icon": "c", "category": "Systems" },
-    { "name": "R", "icon": "r", "category": "Data" },
-    { "name": "Git", "icon": "git", "category": "Tools" },
-    { "name": "GitHub", "icon": "github", "category": "Tools" }
+    {
+      "group": "languages",
+      "items": [
+        { "name": "C", "icon": "c" },
+        { "name": "C++", "icon": "cplusplus" },
+        { "name": "Java", "icon": "custom:java" },
+        { "name": "Python", "icon": "python" },
+        { "name": "JavaScript", "icon": "javascript" }
+      ]
+    },
+    {
+      "group": "web",
+      "items": [
+        { "name": "HTML", "icon": "html5" },
+        { "name": "CSS", "icon": "css" },
+        { "name": "React", "icon": "react" },
+        { "name": "Tailwind CSS", "icon": "tailwindcss" },
+        { "name": "Node.js", "icon": "nodedotjs" },
+        { "name": "Express.js", "icon": "express" },
+        { "name": "MongoDB", "icon": "mongodb" }
+      ]
+    },
+    {
+      "group": "tools",
+      "items": [
+        { "name": "Git", "icon": "git" },
+        { "name": "GitHub", "icon": "github" },
+        { "name": "VS Code", "icon": "custom:vscode" }
+      ]
+    }
   ],
   "projects": [
     {

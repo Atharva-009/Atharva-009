@@ -97,6 +97,16 @@ const CUSTOM_ICONS = {
     viewBox: "0 0 24 24",
     body: `<rect x="3" y="5" width="18" height="14" rx="2.5" stroke-width="1.9" fill="none"/><path d="M3.8 6.5L12 13l8.2-6.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"/>`,
   },
+  java: {
+    type: "stroke",
+    viewBox: "0 0 24 24",
+    body: `<path d="M6 12h10v3.5a4.5 4.5 0 0 1-4.5 4.5h-1A4.5 4.5 0 0 1 6 15.5V12z" stroke-linejoin="round" stroke-width="1.9" fill="none"/><path d="M16 13h1.8a2.2 2.2 0 0 1 0 4.4H16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"/><path d="M4.5 21.5h13" stroke-linecap="round" stroke-width="1.8" fill="none"/><path d="M9.5 8.5c0-1.4 1.3-1.8 1.3-3.2M13.5 8.5c0-1.4 1.3-1.8 1.3-3.2" stroke-linecap="round" stroke-width="1.7" fill="none"/>`,
+  },
+  vscode: {
+    type: "stroke",
+    viewBox: "0 0 24 24",
+    body: `<path d="M17.5 3.2L8.2 12l9.3 8.8 3.3-1.5V4.7l-3.3-1.5z" stroke-linejoin="round" stroke-width="1.8" fill="none"/><path d="M17.5 3.2L4.2 15.2l-1.5-1.4 3.8-3.8L2.7 6.2l1.5-1.4L17.5 16.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"/><path d="M17.5 3.2v17.6" stroke-width="1.6" fill="none"/>`,
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -824,44 +834,76 @@ async function renderAbout(config, palette) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. STACK CARD (8 square tiles per row, flipping in, 1280 wide)
+// 3. STACK CARD (grouped rows: // languages, // web, // tools, 1280 wide)
 // ---------------------------------------------------------------------------
-async function renderStack(config, palette, mode) {
+function normalizeStackGroups(stack) {
+  if (!Array.isArray(stack) || !stack.length) return [];
+  if (Array.isArray(stack[0]?.items)) {
+    return stack.map((g) => ({
+      group: g.group ?? "stack",
+      items: g.items ?? [],
+    }));
+  }
+  return [{ group: "stack", items: stack }];
+}
+
+async function renderStack(config, palette) {
   const W = 1280;
-  const cols = 8;
-  const items = (config.stack ?? []).slice(0, 16);
-  const rows = Math.max(1, Math.ceil(items.length / cols));
+  const groups = normalizeStackGroups(config.stack);
+  const totalTools = groups.reduce((s, g) => s + g.items.length, 0);
+
+  const startX = 40;
   const tile = 136;
-  const gap = 16;
-  const totalW = cols * tile + (cols - 1) * gap; // 1200
-  const startX = Math.round((W - totalW) / 2); // 40
-  const startY = 72;
-  const H = startY + rows * tile + (rows - 1) * gap + 32;
+  const gap = 22;
+  const groupLabelH = 38;
+  const groupGap = 28;
+  const topY = 76;
   const dur = 13;
 
-  const iconColor = mode === "light" ? palette.text : palette.text;
-  const accentColor = palette.squares[3];
+  const elements = [];
+  let cursorY = topY;
+  let globalIdx = 0;
 
-  const tiles = items.map((item, i) => {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const x = startX + col * (tile + gap);
-    const y = startY + row * (tile + gap);
-    const iconSize = 44;
-    const iconX = x + Math.round((tile - iconSize) / 2);
-    const iconY = y + 26;
-    const levelIdx = (row + col) % 3 + 1;
-    return `
-      <g class="tile tile-${i}">
-        <rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="12" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-        <rect x="${x + 12}" y="${y + 12}" width="8" height="8" rx="2" fill="${palette.squares[levelIdx]}"/>
-        <rect x="${x + tile - 20}" y="${y + 12}" width="8" height="8" rx="2" fill="${palette.squares[0]}"/>
-        <g transform="translate(${iconX}, ${iconY})">${resolveIcon(item.icon, iconColor, iconSize)}</g>
-        <text x="${x + tile / 2}" y="${y + 100}" font-size="13" fill="${palette.text}" text-anchor="middle" class="mono-bold">${esc(item.name)}</text>
-        <text x="${x + tile / 2}" y="${y + 118}" font-size="10.5" fill="${palette.muted}" text-anchor="middle">${esc(item.category ?? "")}</text>
+  groups.forEach((grp, gi) => {
+    const labelText = `// ${grp.group}`;
+    const pillW = Math.round(Math.max(114, labelText.length * 8.6 + 30));
+    const lineStartX = startX + pillW + 14;
+    const countText = `${grp.items.length}`;
+    elements.push(`
+      <g class="sg sg-${gi}">
+        <rect x="${startX}" y="${cursorY}" width="${pillW}" height="28" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+        <rect x="${startX + 10}" y="${cursorY + 10}" width="8" height="8" rx="2" fill="${palette.squares[3]}"/>
+        <text x="${startX + 25}" y="${cursorY + 19}" font-size="13" fill="${palette.text}" class="mono-bold">${esc(labelText)}</text>
+        <line x1="${lineStartX}" y1="${cursorY + 14}" x2="${W - startX - 30}" y2="${cursorY + 14}" stroke="${palette.border}" stroke-width="1" stroke-dasharray="3 5"/>
+        <text x="${W - startX}" y="${cursorY + 19}" font-size="12" fill="${palette.muted}" text-anchor="end">${countText}</text>
       </g>
-    `;
+    `);
+
+    const rowY = cursorY + groupLabelH;
+    grp.items.forEach((item, ci) => {
+      const x = startX + ci * (tile + gap);
+      const y = rowY;
+      const iconSize = 52;
+      const iconX = x + Math.round((tile - iconSize) / 2);
+      const iconY = y + 26;
+      const levelIdx = ((gi + ci) % 3) + 1;
+      elements.push(`
+        <g class="tile tile-${globalIdx}">
+          <rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="16" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+          <rect x="${x + 12}" y="${y + 12}" width="8" height="8" rx="2" fill="${palette.squares[levelIdx]}"/>
+          <rect x="${x + tile - 20}" y="${y + 12}" width="8" height="8" rx="2" fill="${palette.squares[0]}"/>
+          <g transform="translate(${iconX}, ${iconY})">${resolveIcon(item.icon, palette.text, iconSize)}</g>
+          <text x="${x + tile / 2}" y="${y + 110}" font-size="13.5" fill="${palette.text}" text-anchor="middle" class="mono-bold">${esc(item.name)}</text>
+        </g>
+      `);
+      globalIdx++;
+    });
+
+    cursorY = rowY + tile + (gi < groups.length - 1 ? groupGap : 0);
   });
+
+  const H = cursorY + 32;
+  const subtitle = groups.map((g) => g.group).join(" · ");
 
   let styles = `
 .tile { transform-box: fill-box; transform-origin: center; }
@@ -872,28 +914,36 @@ async function renderStack(config, palette, mode) {
     10%, 84% { opacity: 1; transform: scaleX(1) scaleY(1); }
     92%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.92); }
   }
+  @keyframes sgIn {
+    0%, 2% { opacity: 0.2; }
+    10%, 84% { opacity: 1; }
+    92%, 100% { opacity: 0.2; }
+  }
 `;
-  items.forEach((_, i) => {
-    const delay = f2(i * 0.14);
-    styles += `  .tile-${i} { animation: tileFlip ${dur}s cubic-bezier(.22,1,.36,1) ${delay}s infinite both; }\n`;
+  groups.forEach((_, gi) => {
+    styles += `  .sg-${gi} { animation: sgIn ${dur}s ease-out ${f2(gi * 0.25)}s infinite both; }\n`;
   });
+  for (let i = 0; i < globalIdx; i++) {
+    const delay = f2(i * 0.12);
+    styles += `  .tile-${i} { animation: tileFlip ${dur}s cubic-bezier(.22,1,.36,1) ${delay}s infinite both; }\n`;
+  }
   styles += `}\n`;
 
   const body = `
     <g>
-      <rect x="${startX}" y="26" width="12" height="12" rx="3" fill="${accentColor}"/>
+      <rect x="${startX}" y="26" width="12" height="12" rx="3" fill="${palette.squares[3]}"/>
       <text x="${startX + 20}" y="37" font-size="15" fill="${palette.text}" class="mono-bold">// stack</text>
-      <text x="${startX + 102}" y="37" font-size="13" fill="${palette.muted}">mern · frontend · backend · ai · systems</text>
-      <text x="${W - startX}" y="37" font-size="13" fill="${palette.muted}" text-anchor="end">${items.length} tools</text>
+      <text x="${startX + 102}" y="37" font-size="13" fill="${palette.muted}">${esc(subtitle)}</text>
+      <text x="${W - startX}" y="37" font-size="13" fill="${palette.muted}" text-anchor="end">${totalTools} tools</text>
       <line x1="${startX}" y1="54" x2="${W - startX}" y2="54" stroke="${palette.border}" stroke-width="1"/>
     </g>
-    ${tiles.join("")}
+    ${elements.join("")}
   `;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: `${config.name} — Tech Stack (${items.length} tools)`,
+    title: `${config.name} — Tech Stack (${totalTools} tools)`,
     palette,
     styles,
     body,
@@ -1544,6 +1594,9 @@ function pictureTag(baseName, alt, width) {
 
 function buildReadme(config, data) {
   const sampleNote = data.isSample ? " (currently showing sample data)" : "";
+  const stackNames = normalizeStackGroups(config.stack)
+    .flatMap((g) => g.items.map((s) => s.name))
+    .join(", ");
   const lines = [
     `<!-- Generated by profile/render.mjs from profile/config.json — do not edit manually. -->`,
     ``,
@@ -1556,7 +1609,7 @@ function buildReadme(config, data) {
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag("stack", `${config.name}'s tech stack: ${(config.stack ?? []).map((s) => s.name).join(", ")}`, "100%")}`,
+    `  ${pictureTag("stack", `${config.name}'s tech stack: ${stackNames}`, "100%")}`,
     `</p>`,
     ``,
     `<p align="center">`,
@@ -1627,7 +1680,7 @@ async function main() {
     const palette = config.colors[mode];
     await saveCard("header", mode, await renderHeader(config, palette, mode, portraitGrid));
     await saveCard("about", mode, await renderAbout(config, palette));
-    await saveCard("stack", mode, await renderStack(config, palette, mode));
+    await saveCard("stack", mode, await renderStack(config, palette));
     await saveCard("stats", mode, await renderStats(config, palette, data));
     await saveCard("languages", mode, await renderLanguages(config, palette, mode, data));
     await saveCard("streak", mode, await renderStreak(config, palette, mode, data));
