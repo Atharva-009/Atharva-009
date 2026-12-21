@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 210" width="630" height="210" role="img" aria-label="FleastFlow — Responsive food delivery storefront featuring restaurant listings, offers, and UI interactions.">
+  <title>FleastFlow — Responsive food delivery storefront featuring restaurant listings, offers, and UI interactions.</title>
+  <style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+text {
+  font-family: 'JetBrains Mono', monospace;
+  user-select: none;
+}
+.mono-bold { font-weight: 700; }
+.mono-reg { font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+.pbar { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pbarIn {
+    0%, 3% { opacity: 0.2; transform: scale(0.45); }
+    10%, 84% { opacity: 1; transform: scale(1); }
+    93%, 100% { opacity: 0.2; transform: scale(0.45); }
+  }
+  @keyframes bodyReveal {
+    0%, 4% { opacity: 0.35; transform: translateY(4px); }
+    14%, 84% { opacity: 1; transform: translateY(0); }
+    94%, 100% { opacity: 0.35; }
+  }
+  .pcontent { animation: bodyReveal 12s ease-out 0.15s infinite both; }
+  .pbar-0 { animation: pbarIn 12s ease-out 0.12s infinite both; }
+  .pbar-1 { animation: pbarIn 12s ease-out 0.20s infinite both; }
+  .pbar-2 { animation: pbarIn 12s ease-out 0.28s infinite both; }
+  .pbar-3 { animation: pbarIn 12s ease-out 0.36s infinite both; }
+  .pbar-4 { animation: pbarIn 12s ease-out 0.44s infinite both; }
+  .pbar-5 { animation: pbarIn 12s ease-out 0.52s infinite both; }
+  .pbar-6 { animation: pbarIn 12s ease-out 0.60s infinite both; }
+  .pbar-7 { animation: pbarIn 12s ease-out 0.68s infinite both; }
+}
+</style>
+  
+  <rect x="0.5" y="0.5" width="629" height="209" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  
+    <rect class="pbar pbar-0" x="28" y="22" width="9" height="9" rx="2" fill="#F08A80"/><rect class="pbar pbar-1" x="42" y="22" width="9" height="9" rx="2" fill="#E1141A"/><rect class="pbar pbar-2" x="56" y="22" width="9" height="9" rx="2" fill="#9A0B10"/><rect class="pbar pbar-3" x="70" y="22" width="9" height="9" rx="2" fill="#F7C6BF"/><rect class="pbar pbar-4" x="84" y="22" width="9" height="9" rx="2" fill="#F08A80"/><rect class="pbar pbar-5" x="98" y="22" width="9" height="9" rx="2" fill="#E1141A"/><rect class="pbar pbar-6" x="112" y="22" width="9" height="9" rx="2" fill="#9A0B10"/><rect class="pbar pbar-7" x="126" y="22" width="9" height="9" rx="2" fill="#F7C6BF"/>
+    <text x="602" y="31" font-size="14" fill="#7A5E5A" text-anchor="end">↗</text>
+    <g class="pcontent">
+      <text x="28" y="72" font-size="19" fill="#1E0B0C" class="mono-bold">FleastFlow</text>
+      <text x="28" y="106" font-size="13.5" fill="#7A5E5A">Responsive food delivery storefront featuring</text>
+      <text x="28" y="128" font-size="13.5" fill="#7A5E5A">restaurant listings, offers, and UI interactions.</text>
+      <line x1="28" y1="142" x2="602" y2="142" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="28" y="165" width="12" height="12" rx="3" fill="#E1141A"/>
+      <text x="48" y="176" font-size="13" fill="#1E0B0C" class="mono-bold">CSS</text>
+      
+      <g class="ptag">
+        <rect x="387.60" y="158" width="52.40" height="26" rx="6" fill="#F6E9E0" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="413.80" y="175" font-size="11.5" fill="#7A5E5A" text-anchor="middle">HTML</text>
+      </g>
+    
+      <g class="ptag">
+        <rect x="448" y="158" width="48" height="26" rx="6" fill="#F6E9E0" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="472" y="175" font-size="11.5" fill="#7A5E5A" text-anchor="middle">CSS</text>
+      </g>
+    
+      <g class="ptag">
+        <rect x="504" y="158" width="98" height="26" rx="6" fill="#F6E9E0" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="553" y="175" font-size="11.5" fill="#7A5E5A" text-anchor="middle">JavaScript</text>
+      </g>
+    
+    </g>
+  
+</svg>

@@ -1,0 +1,125 @@
+{
+  "username": "Atharva-009",
+  "name": "Atharva Sakure",
+  "role": "CS Engineering Student | Full Stack Developer | DSA Enthusiast",
+  "location": "PUNE, INDIA",
+  "institution": "COEP Technological University, Pune",
+  "avatar": "avatar.jpg",
+  "about": [
+    {
+      "message": "feat: exploring full stack development with MERN",
+      "date": "2026-12-21",
+      "branch": "HEAD -> main"
+    },
+    {
+      "message": "chore: practicing DSA and algorithmic problem-solving",
+      "date": "2026-12-10"
+    },
+    {
+      "message": "feat: building scalable apps with Gemini AI & JWT",
+      "date": "2026-11-28"
+    },
+    {
+      "message": "docs: BTech CSE (2nd year) at COEP Tech, Pune",
+      "date": "2026-10-15"
+    },
+    {
+      "message": "init: curious to learn, build, and solve real problems",
+      "date": "2025-10-14"
+    }
+  ],
+  "stack": [
+    { "name": "MongoDB", "icon": "mongodb", "category": "Database" },
+    { "name": "Express.js", "icon": "express", "category": "Backend" },
+    { "name": "React", "icon": "react", "category": "Frontend" },
+    { "name": "Node.js", "icon": "nodedotjs", "category": "Backend" },
+    { "name": "HTML", "icon": "html5", "category": "Frontend" },
+    { "name": "CSS", "icon": "css", "category": "Frontend" },
+    { "name": "JavaScript", "icon": "javascript", "category": "Frontend" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss", "category": "Frontend" },
+    { "name": "Mongoose", "icon": "mongoose", "category": "Database" },
+    { "name": "Gemini API", "icon": "googlegemini", "category": "AI" },
+    { "name": "REST APIs", "icon": "custom:restapi", "category": "Backend" },
+    { "name": "JWT Auth", "icon": "custom:jwt", "category": "Backend" },
+    { "name": "C", "icon": "c", "category": "Systems" },
+    { "name": "R", "icon": "r", "category": "Data" },
+    { "name": "Git", "icon": "git", "category": "Tools" },
+    { "name": "GitHub", "icon": "github", "category": "Tools" }
+  ],
+  "projects": [
+    {
+      "name": "ai-job-preparation-platform",
+      "url": "https://github.com/Atharva-009/ai-job-preparation-platform",
+      "description": "Full-stack MERN platform using Gemini AI, Express, Mongoose, and JWT auth for job prep.",
+      "language": "JavaScript",
+      "tags": ["MERN", "Gemini AI", "JWT"]
+    },
+    {
+      "name": "FleastFlow",
+      "url": "https://github.com/Atharva-009/FleastFlow",
+      "description": "Responsive food delivery storefront featuring restaurant listings, offers, and UI interactions.",
+      "language": "CSS",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Atharva-009",
+      "url": "https://github.com/Atharva-009/Atharva-009",
+      "description": "Animated GitHub profile README generated as square-grid SVG cards with Node.js and Actions.",
+      "language": "JavaScript",
+      "tags": ["SVG", "Node.js", "Actions"]
+    },
+    {
+      "name": "first-repo",
+      "url": "https://github.com/Atharva-009/first-repo",
+      "description": "My very first Git repository marking the beginning of my open-source and coding journey.",
+      "language": "Markdown",
+      "tags": ["Git", "GitHub", "Milestone"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@atharvsakure",
+      "url": "https://www.instagram.com/atharvsakure/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "Atharva-009",
+      "url": "https://github.com/Atharva-009",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "atharva-sakure",
+      "url": "https://www.linkedin.com/in/atharva-sakure-387a22368/",
+      "icon": "custom:linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "sakure.atharva",
+      "url": "mailto:sakure.atharva@gmail.com",
+      "icon": "custom:email"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "surface": "#F6E9E0",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F7C6BF", "#F2A198", "#E86A63", "#E1141A", "#C01016", "#9A0B10", "#4A070A"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "surface": "#1C0F10",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#3B090C", "#5A0D12", "#7C1016", "#9A1218", "#E1141A", "#FF5A5E", "#FFB3AE"]
+    }
+  }
+}

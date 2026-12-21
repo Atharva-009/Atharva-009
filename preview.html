@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharva-009 — GitHub Profile Cards Preview</title>
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --border-light: #d0d7de;
+      --text-light: #1f2328;
+      --bg-dark: #0d1117;
+      --border-dark: #30363d;
+      --text-dark: #e6edf3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #161b22;
+      color: #e6edf3;
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #8b949e;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #21262d;
+      color: #e6edf3;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    button.active {
+      background: #e1141a;
+      border-color: #e1141a;
+      color: #fff;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .grid.side-by-side {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .frame {
+      width: 100%;
+      max-width: 896px; /* GitHub profile README container width */
+      border-radius: 10px;
+      padding: 28px 32px;
+      border: 1px solid transparent;
+    }
+    .grid.side-by-side .frame {
+      max-width: 720px;
+    }
+    .frame.light {
+      background: var(--bg-light);
+      border-color: var(--border-light);
+      color: var(--text-light);
+    }
+    .frame.dark {
+      background: var(--bg-dark);
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    .frame.hidden { display: none; }
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin: 0 0 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5%;
+      margin-bottom: 14px;
+    }
+    .row.full img { width: 100%; display: block; }
+    .row.pair > img, .row.pair > a { width: 49%; display: block; }
+    .row.pair > a img { width: 100%; display: block; }
+    .row.links > a { width: 23.5%; display: block; }
+    .row.links > a img { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Atharva-009 — Profile README SVG Preview</h1>
+      <p>Exact GitHub README layout width (896px) · live CSS keyframe animations · subsetted JetBrains Mono</p>
+    </div>
+    <div class="controls">
+      <button id="btn-both" class="active" onclick="setMode('both')">Stacked (Both)</button>
+      <button id="btn-light" onclick="setMode('light')">Light Only</button>
+      <button id="btn-dark" onclick="setMode('dark')">Dark Only</button>
+      <button id="btn-side" onclick="setMode('side')">Side by Side</button>
+      <button onclick="reloadCards()">Replay Animations</button>
+    </div>
+  </header>
+
+  <main id="grid" class="grid">
+    <section id="frame-light" class="frame light">
+      <div class="label"><span>Light Mode</span><span>README width: 896px</span></div>
+      <div id="mount-light"></div>
+    </section>
+    <section id="frame-dark" class="frame dark">
+      <div class="label"><span>Dark Mode</span><span>README width: 896px</span></div>
+      <div id="mount-dark"></div>
+    </section>
+  </main>
+
+  <script>
+    const PROJECT_LINKS = [
+      "https://github.com/Atharva-009/ai-job-preparation-platform",
+      "https://github.com/Atharva-009/FleastFlow",
+      "https://github.com/Atharva-009/Atharva-009",
+      "https://github.com/Atharva-009/first-repo"
+    ];
+    const SOCIAL_LINKS = [
+      { slug: "instagram", url: "https://www.instagram.com/atharvsakure/" },
+      { slug: "github", url: "https://github.com/Atharva-009" },
+      { slug: "linkedin", url: "https://www.linkedin.com/in/atharva-sakure-387a22368/" },
+      { slug: "email", url: "mailto:sakure.atharva@gmail.com" }
+    ];
+
+    function cardUrl(name, mode, stamp) {
+      return `profile/cards/${name}-${mode}.svg?t=${stamp}`;
+    }
+
+    function renderTheme(mode, stamp) {
+      const mount = document.getElementById(`mount-${mode}`);
+      mount.innerHTML = `
+        <div class="row full"><img src="${cardUrl('header', mode, stamp)}" alt="Header" /></div>
+        <div class="row full"><img src="${cardUrl('about', mode, stamp)}" alt="About" /></div>
+        <div class="row full"><img src="${cardUrl('stack', mode, stamp)}" alt="Stack" /></div>
+        <div class="row pair">
+          <img src="${cardUrl('stats', mode, stamp)}" alt="Stats" />
+          <img src="${cardUrl('languages', mode, stamp)}" alt="Languages" />
+        </div>
+        <div class="row full"><img src="${cardUrl('streak', mode, stamp)}" alt="Streak" /></div>
+        <div class="row full"><img src="${cardUrl('projects-heading', mode, stamp)}" alt="Projects heading" /></div>
+        <div class="row pair">
+          <a href="${PROJECT_LINKS[0]}" target="_blank" rel="noreferrer"><img src="${cardUrl('project-1', mode, stamp)}" alt="Project 1" /></a>
+          <a href="${PROJECT_LINKS[1]}" target="_blank" rel="noreferrer"><img src="${cardUrl('project-2', mode, stamp)}" alt="Project 2" /></a>
+        </div>
+        <div class="row pair">
+          <a href="${PROJECT_LINKS[2]}" target="_blank" rel="noreferrer"><img src="${cardUrl('project-3', mode, stamp)}" alt="Project 3" /></a>
+          <a href="${PROJECT_LINKS[3]}" target="_blank" rel="noreferrer"><img src="${cardUrl('project-4', mode, stamp)}" alt="Project 4" /></a>
+        </div>
+        <div class="row links">
+          ${SOCIAL_LINKS.map(l => `<a href="${l.url}" target="_blank" rel="noreferrer"><img src="${cardUrl('link-' + l.slug, mode, stamp)}" alt="${l.slug}" /></a>`).join("")}
+        </div>
+        <div class="row full"><img src="${cardUrl('footer', mode, stamp)}" alt="Footer" /></div>
+      `;
+    }
+
+    function reloadCards() {
+      const stamp = Date.now();
+      renderTheme("light", stamp);
+      renderTheme("dark", stamp);
+    }
+
+    function setMode(mode) {
+      document.querySelectorAll(".controls button[id]").forEach(b => b.classList.remove("active"));
+      document.getElementById(`btn-${mode}`).classList.add("active");
+      const grid = document.getElementById("grid");
+      const fl = document.getElementById("frame-light");
+      const fd = document.getElementById("frame-dark");
+      grid.classList.toggle("side-by-side", mode === "side");
+      fl.classList.toggle("hidden", mode === "dark");
+      fd.classList.toggle("hidden", mode === "light");
+    }
+
+    reloadCards();
+  </script>
+</body>
+</html>
